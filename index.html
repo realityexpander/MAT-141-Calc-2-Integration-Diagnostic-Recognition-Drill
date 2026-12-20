@@ -35,6 +35,7 @@
   <!-- KaTeX for crisp math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <style>
     /* Subtle scrollbar & smooth transitions */
     body {
@@ -356,14 +357,14 @@
         technique: 'usub',
         difficulty: 'Classic Trap',
         isTrap: true,
-        whyTech: 'The radical \\sqrt{9 - x^2} screams Trig Sub at first glance, <strong>but</strong> the factor of x in the numerator is the derivative of 9 - x^2 (up to a constant -2). Always check u-substitution first!',
+        whyTech: 'The radical $\\sqrt{9 - x^2}$ screams Trig Sub at first glance, <strong>but</strong> the factor of $x$ in the numerator is the derivative of $9 - x^2$ (up to a constant $-2$). Always check $u$-substitution first!',
         setupOptions: [
           { latex: 'u = 9 - x^2, \\quad du = -2x\\,dx', correct: true },
           { latex: 'x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta', correct: false },
           { latex: 'u = x, \\quad dv = (9-x^2)^{-1/2}\\,dx', correct: false },
           { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
         ],
-        whySetup: 'Setting u = 9 - x^2 turns the entire integral into -\\frac{1}{2}\\int u^{-1/2}\\,du, which solves in one line without drawing a triangle.'
+        whySetup: 'Setting $u = 9 - x^2$ turns the entire integral into $-\\frac{1}{2}\\int u^{-1/2}\\,du$, which solves in one line without drawing a triangle.'
       },
       {
         id: 2,
@@ -371,14 +372,14 @@
         technique: 'ibp',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'This is a product of an algebraic term (x^2) and a logarithm (\\ln x). Using <strong>LIATE</strong>, Logarithmic comes before Algebraic, so pick u = \\ln(x).',
+        whyTech: 'This is a product of an algebraic term ($x^2$) and a logarithm ($\\ln x$). Using <strong>LIATE</strong>, Logarithmic comes before Algebraic, so pick $u = \\ln(x)$.',
         setupOptions: [
           { latex: 'u = \\ln(x), \\quad dv = x^2\\,dx', correct: true },
           { latex: 'u = x^2, \\quad dv = \\ln(x)\\,dx', correct: false },
           { latex: 'u = \\ln(x), \\quad du = \\frac{1}{x}\\,dx \\text{ (u-sub)}', correct: false },
           { latex: 'x = e^t, \\quad dx = e^t\\,dt', correct: false },
         ],
-        whySetup: 'Differentiating u = \\ln(x) gives du = \\frac{1}{x}\\,dx, which eliminates the log entirely and combines cleanly with v = \\frac{x^3}{3}.'
+        whySetup: 'Differentiating $u = \\ln(x)$ gives $du = \\frac{1}{x}\\,dx$, which eliminates the log entirely and combines cleanly with $v = \\frac{x^3}{3}$.'
       },
       {
         id: 3,
@@ -386,14 +387,14 @@
         technique: 'partial',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'It is a proper rational function (degree 1 over degree 2) whose denominator factors cleanly into distinct linear factors. Direct u-sub does not match 2x - 1.',
+        whyTech: 'It is a proper rational function (degree 1 over degree 2) whose denominator factors cleanly into distinct linear factors. Direct $u$-sub does not match $2x - 1$.',
         setupOptions: [
           { latex: '\\frac{A}{x - 3} + \\frac{B}{x + 2}', correct: true },
           { latex: 'u = x^2 - x - 6, \\quad du = (2x - 1)\\,dx', correct: false },
           { latex: '\\frac{Ax + B}{x^2 - x - 6} \\text{ (irreducible)}', correct: false },
           { latex: '\\text{Long division first}', correct: false },
         ],
-        whySetup: 'Factoring x^2 - x - 6 = (x - 3)(x + 2) yields two simple logarithms once you solve for A and B.'
+        whySetup: 'Factoring $x^2 - x - 6 = (x - 3)(x + 2)$ yields two simple logarithms once you solve for $A$ and $B$.'
       },
       {
         id: 4,
@@ -401,14 +402,14 @@
         technique: 'trigsub',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'There is no x in the numerator, so u-sub fails. The sum of squares x^2 + 4 under a fractional exponent matches \\sqrt{a^2 + x^2}, requiring a tangent substitution.',
+        whyTech: 'There is no $x$ in the numerator, so $u$-sub fails. The sum of squares $x^2 + 4$ under a fractional exponent matches $\\sqrt{a^2 + x^2}$, requiring a tangent substitution.',
         setupOptions: [
           { latex: 'x = 2\\tan\\theta, \\quad dx = 2\\sec^2\\theta\\,d\\theta', correct: true },
           { latex: 'x = 2\\sin\\theta, \\quad dx = 2\\cos\\theta\\,d\\theta', correct: false },
           { latex: 'x = 2\\sec\\theta, \\quad dx = 2\\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
           { latex: 'u = x^2 + 4, \\quad du = 2x\\,dx', correct: false },
         ],
-        whySetup: 'With x = 2\\tan\\theta, we get x^2 + 4 = 4\\sec^2\\theta, so the denominator collapses to 8\\sec^3\\theta and cancels with dx.'
+        whySetup: 'With $x = 2\\tan\\theta$, we get $x^2 + 4 = 4\\sec^2\\theta$, so the denominator collapses to $8\\sec^3\\theta$ and cancels with $dx$.'
       },
       {
         id: 5,
@@ -416,14 +417,14 @@
         technique: 'trigint',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'A product of trig powers where sine has an <strong>odd</strong> exponent. Peel off one \\sin(x) to serve as du and convert the remaining even power to cosine.',
+        whyTech: 'A product of trig powers where sine has an <strong>odd</strong> exponent. Peel off one $\\sin(x)$ to serve as $du$ and convert the remaining even power to cosine.',
         setupOptions: [
           { latex: '\\sin^2(x) = 1 - \\cos^2(x), \\text{ peel } \\sin(x)\\,dx', correct: true },
           { latex: '\\cos^2(x) = \\frac{1 + \\cos(2x)}{2} \\text{ (half-angle)}', correct: false },
           { latex: 'u = \\sin(x), \\quad du = \\cos(x)\\,dx', correct: false },
           { latex: 'u = \\sin^3(x), \\quad dv = \\cos^2(x)\\,dx', correct: false },
         ],
-        whySetup: 'Writing \\int (1 - \\cos^2 x)\\cos^2 x \\sin x\\,dx lets u = \\cos x, du = -\\sin x\\,dx finish it as a trivial polynomial.'
+        whySetup: 'Writing $\\int (1 - \\cos^2 x)\\cos^2 x \\sin x\\,dx$ lets $u = \\cos x$, $du = -\\sin x\\,dx$ finish it as a trivial polynomial.'
       },
       {
         id: 6,
@@ -438,7 +439,7 @@
           { latex: '\\frac{A}{x + 1} + \\frac{B}{x - 1}', correct: false },
           { latex: 'u = x^3, \\quad dv = (x^2 + 1)^{-1}\\,dx', correct: false },
         ],
-        whySetup: 'Dividing gives x - \\frac{x}{x^2+1}. The first term is a power rule and the second is a simple u-sub giving -\\frac{1}{2}\\ln(x^2+1).'
+        whySetup: 'Dividing gives $x - \\frac{x}{x^2+1}$. The first term is a power rule and the second is a simple $u$-sub giving $-\\frac{1}{2}\\ln(x^2+1)$.'
       },
       {
         id: 7,
@@ -446,14 +447,14 @@
         technique: 'ibp',
         difficulty: 'Classic',
         isTrap: false,
-        whyTech: 'Inverse trig functions have no basic antiderivative rule. Treat it as 1 \\cdot \\arctan(x) and apply Integration by Parts using LIATE (I before A).',
+        whyTech: 'Inverse trig functions have no basic antiderivative rule. Treat it as $1 \\cdot \\arctan(x)$ and apply Integration by Parts using LIATE (I before A).',
         setupOptions: [
           { latex: 'u = \\arctan(x), \\quad dv = 1\\,dx', correct: true },
           { latex: 'u = 1, \\quad dv = \\arctan(x)\\,dx', correct: false },
           { latex: 'x = \\tan\\theta, \\quad dx = \\sec^2\\theta\\,d\\theta', correct: false },
           { latex: 'u = x, \\quad du = dx', correct: false },
         ],
-        whySetup: 'Differentiating \\arctan(x) turns it into \\frac{1}{1+x^2}, leaving \\int \\frac{x}{1+x^2}\\,dx which is an easy u-sub.'
+        whySetup: 'Differentiating $\\arctan(x)$ turns it into $\\frac{1}{1+x^2}$, leaving $\\int \\frac{x}{1+x^2}\\,dx$ which is an easy $u$-sub.'
       },
       {
         id: 8,
@@ -468,7 +469,7 @@
           { latex: '\\sin(x) = \\sqrt{1 - \\cos^2(x)}', correct: false },
           { latex: '\\text{Partial fractions in } e^x', correct: false },
         ],
-        whySetup: 'Apply IBP twice keeping the same function type as u (e.g., u = e^x both times). You will get -I on the right side, add I to both sides, and divide by 2.'
+        whySetup: 'Apply IBP twice keeping the same function type as $u$ (e.g., $u = e^x$ both times). You will get $-I$ on the right side, add $I$ to both sides, and divide by 2.'
       },
       {
         id: 9,
@@ -476,14 +477,14 @@
         technique: 'trigint',
         difficulty: 'Foundational',
         isTrap: false,
-        whyTech: 'An <strong>even</strong> power of cosine with no odd sine factor to pair with dx. Pythagorean identity just trades cos² for sin²; you must use the half-angle (power-reducing) identity.',
+        whyTech: 'An <strong>even</strong> power of cosine with no odd sine factor to pair with $dx$. Pythagorean identity just trades $\\cos^2$ for $\\sin^2$; you must use the half-angle (power-reducing) identity.',
         setupOptions: [
           { latex: '\\cos^2(x) = \\frac{1 + \\cos(2x)}{2}', correct: true },
           { latex: '\\cos^2(x) = 1 - \\sin^2(x)', correct: false },
           { latex: 'u = \\cos(x), \\quad du = -\\sin(x)\\,dx', correct: false },
           { latex: '\\cos^2(x) = \\frac{1 - \\cos(2x)}{2}', correct: false },
         ],
-        whySetup: 'The power-reducing formula drops the exponent from 2 down to 1, giving \\frac{1}{2}(x + \\frac{1}{2}\\sin 2x) + C.'
+        whySetup: 'The power-reducing formula drops the exponent from 2 down to 1, giving $\\frac{1}{2}(x + \\frac{1}{2}\\sin 2x) + C$.'
       },
       {
         id: 10,
@@ -491,14 +492,14 @@
         technique: 'trigsub',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'Radical of the form \\sqrt{x^2 - a^2} with a = 4, and x is in the denominator rather than the numerator, so u-sub cannot cancel x.',
+        whyTech: 'Radical of the form $\\sqrt{x^2 - a^2}$ with $a = 4$, and $x$ is in the denominator rather than the numerator, so $u$-sub cannot cancel $x$.',
         setupOptions: [
           { latex: 'x = 4\\sec\\theta, \\quad dx = 4\\sec\\theta\\tan\\theta\\,d\\theta', correct: true },
           { latex: 'x = 4\\sin\\theta, \\quad dx = 4\\cos\\theta\\,d\\theta', correct: false },
           { latex: 'x = 4\\tan\\theta, \\quad dx = 4\\sec^2\\theta\\,d\\theta', correct: false },
           { latex: 'u = x^2 - 16, \\quad du = 2x\\,dx', correct: false },
         ],
-        whySetup: 'With x = 4\\sec\\theta, the square root becomes 4\\tan\\theta and the 4\\sec\\theta cancels with the denominator, leaving 4\\int \\tan^2\\theta\\,d\\theta.'
+        whySetup: 'With $x = 4\\sec\\theta$, the square root becomes $4\\tan\\theta$ and the $4\\sec\\theta$ cancels with the denominator, leaving $4\\int \\tan^2\\theta\\,d\\theta$.'
       },
       {
         id: 11,
@@ -506,14 +507,14 @@
         technique: 'usub',
         difficulty: 'Classic Trap',
         isTrap: true,
-        whyTech: 'Compare this with \\int \\frac{1}{x^2+4}\\,dx (arctan) or \\int \\frac{1}{(x^2+4)^{3/2}}\\,dx (trig sub). Because there is an <strong>x in the numerator</strong>, plain u-substitution wins immediately!',
+        whyTech: 'Compare this with $\\int \\frac{1}{x^2+4}\\,dx$ ($\\arctan$) or $\\int \\frac{1}{(x^2+4)^{3/2}}\\,dx$ (trig sub). Because there is an <strong>$x$ in the numerator</strong>, plain $u$-substitution wins immediately!',
         setupOptions: [
           { latex: 'u = x^2 + 4, \\quad du = 2x\\,dx', correct: true },
           { latex: 'x = 2\\tan\\theta, \\quad dx = 2\\sec^2\\theta\\,d\\theta', correct: false },
           { latex: '\\frac{1}{2}\\arctan\\left(\\frac{x}{2}\\right)', correct: false },
           { latex: '\\text{Partial fractions with complex roots}', correct: false },
         ],
-        whySetup: 'Setting u = x^2 + 4 gives \\frac{1}{2}\\int \\frac{du}{u} = \\frac{1}{2}\\ln(x^2 + 4) + C in two seconds.'
+        whySetup: 'Setting $u = x^2 + 4$ gives $\\frac{1}{2}\\int \\frac{du}{u} = \\frac{1}{2}\\ln(x^2 + 4) + C$ in two seconds.'
       },
       {
         id: 12,
@@ -521,14 +522,14 @@
         technique: 'ibp',
         difficulty: 'Boss Fight',
         isTrap: true,
-        whyTech: 'Odd power of secant with no tangent! Standard trig-integral substitution fails here. You must split it as \\sec(x)\\cdot\\sec^2(x) and use <strong>looping Integration by Parts</strong>.',
+        whyTech: 'Odd power of secant with no tangent! Standard trig-integral substitution fails here. You must split it as $\\sec(x)\\cdot\\sec^2(x)$ and use <strong>looping Integration by Parts</strong>.',
         setupOptions: [
           { latex: 'u = \\sec(x), \\quad dv = \\sec^2(x)\\,dx', correct: true },
           { latex: 'u = \\sec^2(x), \\quad dv = \\sec(x)\\,dx', correct: false },
           { latex: '\\sec^2(x) = 1 + \\tan^2(x), \\text{ let } u = \\tan(x)', correct: false },
           { latex: '\\text{Half-angle identity on } \\sec^2(x)', correct: false },
         ],
-        whySetup: 'Since \\int \\sec^2(x)\\,dx = \\tan(x) is trivial, picking dv = \\sec^2(x)\\,dx yields \\sec x \\tan x - \\int \\sec x \\tan^2 x\\,dx, which loops back to \\sec^3 x.'
+        whySetup: 'Since $\\int \\sec^2(x)\\,dx = \\tan(x)$ is trivial, picking $dv = \\sec^2(x)\\,dx$ yields $\\sec x \\tan x - \\int \\sec x \\tan^2 x\\,dx$, which loops back to $\\sec^3 x$.'
       },
       {
         id: 13,
@@ -536,14 +537,14 @@
         technique: 'algebra',
         difficulty: 'Standard',
         isTrap: false,
-        whyTech: 'Improper rational function (degree 2 over degree 1). Divide first to get a polynomial plus a simple remainder over (x + 1).',
+        whyTech: 'Improper rational function (degree 2 over degree 1). Divide first to get a polynomial plus a simple remainder over $(x + 1)$.',
         setupOptions: [
           { latex: '\\text{Long division: } x + 1 + \\frac{2}{x + 1}', correct: true },
           { latex: 'u = x^2 + 2x + 3', correct: false },
           { latex: '\\frac{A}{x + 1} + \\frac{B}{(x + 1)^2}', correct: false },
           { latex: 'u = x^2 + 2x + 3, \\quad dv = (x+1)^{-1}\\,dx', correct: false },
         ],
-        whySetup: 'Dividing immediately turns the integrand into x + 1 + \\frac{2}{x+1}, which integrates term by term.'
+        whySetup: 'Dividing immediately turns the integrand into $x + 1 + \\frac{2}{x+1}$, which integrates term by term.'
       },
       {
         id: 14,
@@ -551,14 +552,14 @@
         technique: 'trigsub',
         difficulty: 'Classic Pair',
         isTrap: true,
-        whyTech: 'Unlike Problem 1, there is <strong>no x in the numerator</strong>! So u-sub fails here. Use either Trig Sub (x = 3\\sin\\theta) or the direct \\arcsin(x/3) formula.',
+        whyTech: 'Unlike Problem 1, there is <strong>no $x$ in the numerator</strong>! So $u$-sub fails here. Use either Trig Sub ($x = 3\\sin\\theta$) or the direct $\\arcsin(x/3)$ formula.',
         setupOptions: [
           { latex: 'x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta', correct: true },
           { latex: 'u = 9 - x^2, \\quad du = -2x\\,dx', correct: false },
           { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
           { latex: 'x = 3\\sec\\theta, \\quad dx = 3\\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
         ],
-        whySetup: 'With x = 3\\sin\\theta, the radical becomes 3\\cos\\theta and cancels with dx, leaving \\int 1\\,d\\theta = \\theta = \\arcsin(x/3) + C.'
+        whySetup: 'With $x = 3\\sin\\theta$, the radical becomes $3\\cos\\theta$ and cancels with $dx$, leaving $\\int 1\\,d\\theta = \\theta = \\arcsin(x/3) + C$.'
       }
     ];
 
@@ -580,16 +581,16 @@
     // ------------------------------------------------------------------
     // Helper: Safe KaTeX rendering
     // ------------------------------------------------------------------
-    function renderMathInText(text) {
-      // Replace inline latex segments surrounded by delimiters if needed,
-      // or render direct latex strings. Here we handle plain HTML + inline tex spans.
-      return text.replace(/(\\[a-zA-Z]+(?:\{[^{}]*\})*|\b[a-zA-Z]\^[0-9]+|\b[a-zA-Z]\^\{[^}]+\})/g, (match) => {
-        try {
-          return katex.renderToString(match, { throwOnError: false, displayMode: false });
-        } catch {
-          return match;
-        }
-      });
+    function renderMathInText(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
     }
 
     function renderTex(el, tex, displayMode = false) {
@@ -749,7 +750,8 @@
         });
 
         feedback.className = 'mt-5 rounded-2xl p-4 border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100 text-sm leading-relaxed fade-in';
-        feedback.innerHTML = `<strong class="font-semibold">Spot on!</strong> ${renderMathInText(q.whyTech)}`;
+        feedback.innerHTML = `<strong class="font-semibold">Spot on!</strong> ${q.whyTech}`;
+        renderMathInText(feedback);
 
         unlockStep2();
       } else {
@@ -796,7 +798,8 @@
         });
 
         feedback.className = 'mt-5 rounded-2xl p-4 border border-cyan-500/30 bg-cyan-500/10 text-cyan-900 dark:text-cyan-100 text-sm leading-relaxed fade-in';
-        feedback.innerHTML = `<strong class="font-semibold">Clean setup!</strong> ${renderMathInText(q.whySetup)}`;
+        feedback.innerHTML = `<strong class="font-semibold">Clean setup!</strong> ${q.whySetup}`;
+        renderMathInText(feedback);
 
         document.getElementById('nextQuestionBtn').disabled = false;
       } else {
