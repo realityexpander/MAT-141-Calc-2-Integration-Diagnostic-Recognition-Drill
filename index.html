@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calc 2 Integration Technique Diagnostic</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            surface: {
+              light: '#f8fafc',
+              cardLight: '#ffffff',
+              dark: '#0b0f19',
+              cardDark: '#111827',
+              elevatedDark: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <style>
+    /* Subtle scrollbar & smooth transitions */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .katex-display {
+      margin: 0.25rem 0 !important;
+    }
+    .math-hero .katex {
+      font-size: 1.85rem;
+    }
+    @media (max-width: 640px) {
+      .math-hero .katex {
+        font-size: 1.45rem;
+      }
+    }
+    .option-card {
+      transition: all 0.16s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .option-card:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500/30">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
+          ∫
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">Calc 2 Integration Diagnostic</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">Pattern Recognition &amp; Starting Setup Drill</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Cheat Sheet Toggle -->
+        <button id="toggleCheatSheetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+          </svg>
+          <span class="hidden sm:inline">Decision Tree</span>
+        </button>
+
+        <!-- Shuffle / Reset -->
+        <button id="shuffleResetBtn" type="button" title="Shuffle & Restart Quiz" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span class="hidden sm:inline">Shuffle</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark/light mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-600 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Stats Strip -->
+    <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Question</p>
+          <p id="statQuestion" class="text-lg font-bold font-mono mt-0.5">1 / 14</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-sm font-bold">#</span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Accuracy</p>
+          <p id="statAccuracy" class="text-lg font-bold font-mono mt-0.5">—%</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-sm font-bold">%</span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Streak</p>
+          <p id="statStreak" class="text-lg font-bold font-mono mt-0.5">0</p>
+        </div>
+        <span class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-base">🔥</span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 px-4 py-3 flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-1.5">
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">Progress</p>
+          <p id="statProgressPct" class="text-xs font-mono font-semibold text-indigo-500">0%</p>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz View -->
+    <section id="quizView" class="space-y-6">
+      <!-- Problem Card -->
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm overflow-hidden">
+        <!-- Card Top Meta -->
+        <div class="px-5 sm:px-7 py-3.5 border-b border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-900">
+          <div class="flex items-center gap-2">
+            <span id="problemTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              Diagnostic Problem
+            </span>
+            <span id="trapBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+              ⚠ Common Trap
+            </span>
+          </div>
+          <span id="difficultyLabel" class="text-xs font-medium text-slate-500 dark:text-slate-400">Difficulty: Standard</span>
+        </div>
+
+        <!-- Rendered Integral Display -->
+        <div class="px-5 sm:px-8 py-8 sm:py-10 flex flex-col items-center justify-center text-center bg-gradient-to-b from-white to-slate-50/50 dark:from-slate-900/60 dark:to-[#0d1322]">
+          <p class="text-xs font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-3">Evaluate Strategy For</p>
+          <div id="integralDisplay" class="math-hero py-2 px-4 overflow-x-auto max-w-full"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Choose Technique -->
+      <div id="step1Card" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 sm:p-7 shadow-sm fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span id="step1Badge" class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="text-sm sm:text-base font-semibold">Step 1: Identify the Best Technique</h2>
+          </div>
+          <span id="step1Status" class="text-xs font-medium text-slate-400">Select one</span>
+        </div>
+
+        <div id="techniqueOptions" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Step 1 Feedback Box -->
+        <div id="step1Feedback" class="hidden mt-5 rounded-2xl p-4 border text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- STEP 2: Starting Move / Setup -->
+      <div id="step2Card" class="hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 sm:p-7 shadow-sm fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span id="step2Badge" class="w-6 h-6 rounded-full bg-cyan-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="text-sm sm:text-base font-semibold">Step 2: Pick the Exact Starting Move / Setup</h2>
+          </div>
+          <span id="step2Status" class="text-xs font-medium text-slate-400">Choose the cleanest setup</span>
+        </div>
+
+        <div id="setupOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Step 2 Feedback Box -->
+        <div id="step2Feedback" class="hidden mt-5 rounded-2xl p-4 border text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button id="hintSetupBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-indigo-500 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors px-2 py-1">
+          Skip to Step 2 Hint →
+        </button>
+
+        <button id="nextQuestionBtn" type="button" disabled class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold bg-indigo-600 text-white shadow-sm hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+          <span>Next Integral</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Final Diagnostic Summary View -->
+    <section id="summaryView" class="hidden fade-in space-y-6">
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 sm:p-8 shadow-sm text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white text-2xl font-bold mb-4 shadow-md">
+          ✓
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Diagnostic Complete</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+          Here is your pattern-recognition breakdown across all Calculus 2 integration techniques.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mt-6">
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200/70 dark:border-slate-700/70">
+            <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Overall</p>
+            <p id="summaryAccuracy" class="text-2xl font-bold font-mono text-indigo-600 dark:text-indigo-400 mt-1">0%</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200/70 dark:border-slate-700/70">
+            <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Best Streak</p>
+            <p id="summaryBestStreak" class="text-2xl font-bold font-mono text-amber-500 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-200/70 dark:border-slate-700/70">
+            <p class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400">Missed</p>
+            <p id="summaryMissedCount" class="text-2xl font-bold font-mono text-rose-500 mt-1">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <button id="retryMissedBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Retry Missed Only
+          </button>
+          <button id="restartFullBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+            Full Shuffled Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-6 sm:p-7 shadow-sm">
+        <h3 class="text-base font-bold mb-4">Breakdown by Technique</h3>
+        <div id="categoryBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Collapsible Decision Tree Cheat Sheet Modal / Drawer -->
+  <div id="cheatSheetOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cheatSheetBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold">Integration Decision Tree</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Run this 6-step checklist top to bottom.</p>
+        </div>
+        <button id="closeCheatSheetBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">1. Algebra / Simplification</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Split fractions, expand products, apply basic trig identities, or run <strong>polynomial long division</strong> whenever deg(top) ≥ deg(bottom).</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">2. u-Substitution</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Spot a function and its derivative (up to a constant). Always check this <em>before</em> trig sub when an <strong>x</strong> sits in the numerator!</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-amber-600 dark:text-amber-400 mb-1">3. Integration by Parts (LIATE)</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Product of unrelated types. Pick <strong>u</strong> first in <strong>L</strong>og, <strong>I</strong>nverse trig, <strong>A</strong>lgebraic, <strong>T</strong>rig, <strong>E</strong>xponential. Formula: <span class="font-mono">∫u dv = uv − ∫v du</span>.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-cyan-600 dark:text-cyan-400 mb-1">4. Partial Fractions</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Rational function where bottom factors cleanly and deg(top) &lt; deg(bottom). Decompose into linear or irreducible quadratic pieces.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-purple-600 dark:text-purple-400 mb-1">5. Trig Integrals</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Odd power of sin/cos? Peel one off for <em>du</em>. All even powers? Use half-angle identities. For sec/tan, look for odd tan or even sec.</p>
+        </div>
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+          <div class="font-bold text-rose-600 dark:text-rose-400 mb-1">6. Trig Substitution</div>
+          <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Radicals of quadratics when u-sub fails:</p>
+          <ul class="mt-2 space-y-1 text-xs font-mono text-slate-600 dark:text-slate-300">
+            <li>• √(a² − x²) → x = a sin(θ)</li>
+            <li>• √(a² + x²) → x = a tan(θ)</li>
+            <li>• √(x² − a²) → x = a sec(θ)</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // Technique Categories (Step 1 options)
+    // ------------------------------------------------------------------
+    const TECHNIQUES = [
+      { id: 'algebra', label: 'Algebra / Simplification', short: 'Long div, split fraction, identity' },
+      { id: 'usub', label: 'u-Substitution', short: 'Function + its derivative' },
+      { id: 'ibp', label: 'Integration by Parts', short: 'LIATE: ∫u dv = uv − ∫v du' },
+      { id: 'partial', label: 'Partial Fractions', short: 'Factor rational denominator' },
+      { id: 'trigint', label: 'Trig Integrals', short: 'Pythagorean / half-angle' },
+      { id: 'trigsub', label: 'Trig Substitution', short: '√(a²±x²) or √(x²−a²)' },
+    ];
+
+    // ------------------------------------------------------------------
+    // Curated Bank of 14 High-Yield Calc 2 Integrals
+    // ------------------------------------------------------------------
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        latex: '\\int \\frac{x}{\\sqrt{9 - x^2}} \\, dx',
+        technique: 'usub',
+        difficulty: 'Classic Trap',
+        isTrap: true,
+        whyTech: 'The radical \\sqrt{9 - x^2} screams Trig Sub at first glance, <strong>but</strong> the factor of x in the numerator is the derivative of 9 - x^2 (up to a constant -2). Always check u-substitution first!',
+        setupOptions: [
+          { latex: 'u = 9 - x^2, \\quad du = -2x\\,dx', correct: true },
+          { latex: 'x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta', correct: false },
+          { latex: 'u = x, \\quad dv = (9-x^2)^{-1/2}\\,dx', correct: false },
+          { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
+        ],
+        whySetup: 'Setting u = 9 - x^2 turns the entire integral into -\\frac{1}{2}\\int u^{-1/2}\\,du, which solves in one line without drawing a triangle.'
+      },
+      {
+        id: 2,
+        latex: '\\int x^2 \\ln(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'This is a product of an algebraic term (x^2) and a logarithm (\\ln x). Using <strong>LIATE</strong>, Logarithmic comes before Algebraic, so pick u = \\ln(x).',
+        setupOptions: [
+          { latex: 'u = \\ln(x), \\quad dv = x^2\\,dx', correct: true },
+          { latex: 'u = x^2, \\quad dv = \\ln(x)\\,dx', correct: false },
+          { latex: 'u = \\ln(x), \\quad du = \\frac{1}{x}\\,dx \\text{ (u-sub)}', correct: false },
+          { latex: 'x = e^t, \\quad dx = e^t\\,dt', correct: false },
+        ],
+        whySetup: 'Differentiating u = \\ln(x) gives du = \\frac{1}{x}\\,dx, which eliminates the log entirely and combines cleanly with v = \\frac{x^3}{3}.'
+      },
+      {
+        id: 3,
+        latex: '\\int \\frac{3x + 5}{x^2 - x - 6} \\, dx',
+        technique: 'partial',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'It is a proper rational function (degree 1 over degree 2) whose denominator factors cleanly into distinct linear factors. Direct u-sub does not match 2x - 1.',
+        setupOptions: [
+          { latex: '\\frac{A}{x - 3} + \\frac{B}{x + 2}', correct: true },
+          { latex: 'u = x^2 - x - 6, \\quad du = (2x - 1)\\,dx', correct: false },
+          { latex: '\\frac{Ax + B}{x^2 - x - 6} \\text{ (irreducible)}', correct: false },
+          { latex: '\\text{Long division first}', correct: false },
+        ],
+        whySetup: 'Factoring x^2 - x - 6 = (x - 3)(x + 2) yields two simple logarithms once you solve for A and B.'
+      },
+      {
+        id: 4,
+        latex: '\\int \\frac{1}{(x^2 + 4)^{3/2}} \\, dx',
+        technique: 'trigsub',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'There is no x in the numerator, so u-sub fails. The sum of squares x^2 + 4 under a fractional exponent matches \\sqrt{a^2 + x^2}, requiring a tangent substitution.',
+        setupOptions: [
+          { latex: 'x = 2\\tan\\theta, \\quad dx = 2\\sec^2\\theta\\,d\\theta', correct: true },
+          { latex: 'x = 2\\sin\\theta, \\quad dx = 2\\cos\\theta\\,d\\theta', correct: false },
+          { latex: 'x = 2\\sec\\theta, \\quad dx = 2\\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
+          { latex: 'u = x^2 + 4, \\quad du = 2x\\,dx', correct: false },
+        ],
+        whySetup: 'With x = 2\\tan\\theta, we get x^2 + 4 = 4\\sec^2\\theta, so the denominator collapses to 8\\sec^3\\theta and cancels with dx.'
+      },
+      {
+        id: 5,
+        latex: '\\int \\sin^3(x)\\cos^2(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'A product of trig powers where sine has an <strong>odd</strong> exponent. Peel off one \\sin(x) to serve as du and convert the remaining even power to cosine.',
+        setupOptions: [
+          { latex: '\\sin^2(x) = 1 - \\cos^2(x), \\text{ peel } \\sin(x)\\,dx', correct: true },
+          { latex: '\\cos^2(x) = \\frac{1 + \\cos(2x)}{2} \\text{ (half-angle)}', correct: false },
+          { latex: 'u = \\sin(x), \\quad du = \\cos(x)\\,dx', correct: false },
+          { latex: 'u = \\sin^3(x), \\quad dv = \\cos^2(x)\\,dx', correct: false },
+        ],
+        whySetup: 'Writing \\int (1 - \\cos^2 x)\\cos^2 x \\sin x\\,dx lets u = \\cos x, du = -\\sin x\\,dx finish it as a trivial polynomial.'
+      },
+      {
+        id: 6,
+        latex: '\\int \\frac{x^3}{x^2 + 1} \\, dx',
+        technique: 'algebra',
+        difficulty: 'High-Yield',
+        isTrap: true,
+        whyTech: 'Degree of the numerator (3) is <strong>greater than or equal to</strong> the degree of the denominator (2). Always perform polynomial long division (or algebraic splitting) before anything else.',
+        setupOptions: [
+          { latex: '\\text{Long division: } x - \\frac{x}{x^2 + 1}', correct: true },
+          { latex: 'x = \\tan\\theta, \\quad dx = \\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: '\\frac{A}{x + 1} + \\frac{B}{x - 1}', correct: false },
+          { latex: 'u = x^3, \\quad dv = (x^2 + 1)^{-1}\\,dx', correct: false },
+        ],
+        whySetup: 'Dividing gives x - \\frac{x}{x^2+1}. The first term is a power rule and the second is a simple u-sub giving -\\frac{1}{2}\\ln(x^2+1).'
+      },
+      {
+        id: 7,
+        latex: '\\int \\arctan(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Classic',
+        isTrap: false,
+        whyTech: 'Inverse trig functions have no basic antiderivative rule. Treat it as 1 \\cdot \\arctan(x) and apply Integration by Parts using LIATE (I before A).',
+        setupOptions: [
+          { latex: 'u = \\arctan(x), \\quad dv = 1\\,dx', correct: true },
+          { latex: 'u = 1, \\quad dv = \\arctan(x)\\,dx', correct: false },
+          { latex: 'x = \\tan\\theta, \\quad dx = \\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: 'u = x, \\quad du = dx', correct: false },
+        ],
+        whySetup: 'Differentiating \\arctan(x) turns it into \\frac{1}{1+x^2}, leaving \\int \\frac{x}{1+x^2}\\,dx which is an easy u-sub.'
+      },
+      {
+        id: 8,
+        latex: '\\int e^x \\sin(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Challenging',
+        isTrap: false,
+        whyTech: 'Product of an exponential and a trig function. Neither differentiates to zero, so you use <strong>looping (boomerang) Integration by Parts</strong> twice and solve for the original integral algebraically.',
+        setupOptions: [
+          { latex: '\\text{IBP twice, keep } u \\text{ consistent, solve for } I', correct: true },
+          { latex: 'u = e^x, \\quad du = e^x\\,dx \\text{ (u-sub)}', correct: false },
+          { latex: '\\sin(x) = \\sqrt{1 - \\cos^2(x)}', correct: false },
+          { latex: '\\text{Partial fractions in } e^x', correct: false },
+        ],
+        whySetup: 'Apply IBP twice keeping the same function type as u (e.g., u = e^x both times). You will get -I on the right side, add I to both sides, and divide by 2.'
+      },
+      {
+        id: 9,
+        latex: '\\int \\cos^2(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Foundational',
+        isTrap: false,
+        whyTech: 'An <strong>even</strong> power of cosine with no odd sine factor to pair with dx. Pythagorean identity just trades cos² for sin²; you must use the half-angle (power-reducing) identity.',
+        setupOptions: [
+          { latex: '\\cos^2(x) = \\frac{1 + \\cos(2x)}{2}', correct: true },
+          { latex: '\\cos^2(x) = 1 - \\sin^2(x)', correct: false },
+          { latex: 'u = \\cos(x), \\quad du = -\\sin(x)\\,dx', correct: false },
+          { latex: '\\cos^2(x) = \\frac{1 - \\cos(2x)}{2}', correct: false },
+        ],
+        whySetup: 'The power-reducing formula drops the exponent from 2 down to 1, giving \\frac{1}{2}(x + \\frac{1}{2}\\sin 2x) + C.'
+      },
+      {
+        id: 10,
+        latex: '\\int \\frac{\\sqrt{x^2 - 16}}{x} \\, dx',
+        technique: 'trigsub',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'Radical of the form \\sqrt{x^2 - a^2} with a = 4, and x is in the denominator rather than the numerator, so u-sub cannot cancel x.',
+        setupOptions: [
+          { latex: 'x = 4\\sec\\theta, \\quad dx = 4\\sec\\theta\\tan\\theta\\,d\\theta', correct: true },
+          { latex: 'x = 4\\sin\\theta, \\quad dx = 4\\cos\\theta\\,d\\theta', correct: false },
+          { latex: 'x = 4\\tan\\theta, \\quad dx = 4\\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: 'u = x^2 - 16, \\quad du = 2x\\,dx', correct: false },
+        ],
+        whySetup: 'With x = 4\\sec\\theta, the square root becomes 4\\tan\\theta and the 4\\sec\\theta cancels with the denominator, leaving 4\\int \\tan^2\\theta\\,d\\theta.'
+      },
+      {
+        id: 11,
+        latex: '\\int \\frac{x}{x^2 + 4} \\, dx',
+        technique: 'usub',
+        difficulty: 'Classic Trap',
+        isTrap: true,
+        whyTech: 'Compare this with \\int \\frac{1}{x^2+4}\\,dx (arctan) or \\int \\frac{1}{(x^2+4)^{3/2}}\\,dx (trig sub). Because there is an <strong>x in the numerator</strong>, plain u-substitution wins immediately!',
+        setupOptions: [
+          { latex: 'u = x^2 + 4, \\quad du = 2x\\,dx', correct: true },
+          { latex: 'x = 2\\tan\\theta, \\quad dx = 2\\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: '\\frac{1}{2}\\arctan\\left(\\frac{x}{2}\\right)', correct: false },
+          { latex: '\\text{Partial fractions with complex roots}', correct: false },
+        ],
+        whySetup: 'Setting u = x^2 + 4 gives \\frac{1}{2}\\int \\frac{du}{u} = \\frac{1}{2}\\ln(x^2 + 4) + C in two seconds.'
+      },
+      {
+        id: 12,
+        latex: '\\int \\sec^3(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Boss Fight',
+        isTrap: true,
+        whyTech: 'Odd power of secant with no tangent! Standard trig-integral substitution fails here. You must split it as \\sec(x)\\cdot\\sec^2(x) and use <strong>looping Integration by Parts</strong>.',
+        setupOptions: [
+          { latex: 'u = \\sec(x), \\quad dv = \\sec^2(x)\\,dx', correct: true },
+          { latex: 'u = \\sec^2(x), \\quad dv = \\sec(x)\\,dx', correct: false },
+          { latex: '\\sec^2(x) = 1 + \\tan^2(x), \\text{ let } u = \\tan(x)', correct: false },
+          { latex: '\\text{Half-angle identity on } \\sec^2(x)', correct: false },
+        ],
+        whySetup: 'Since \\int \\sec^2(x)\\,dx = \\tan(x) is trivial, picking dv = \\sec^2(x)\\,dx yields \\sec x \\tan x - \\int \\sec x \\tan^2 x\\,dx, which loops back to \\sec^3 x.'
+      },
+      {
+        id: 13,
+        latex: '\\int \\frac{x^2 + 2x + 3}{x + 1} \\, dx',
+        technique: 'algebra',
+        difficulty: 'Standard',
+        isTrap: false,
+        whyTech: 'Improper rational function (degree 2 over degree 1). Divide first to get a polynomial plus a simple remainder over (x + 1).',
+        setupOptions: [
+          { latex: '\\text{Long division: } x + 1 + \\frac{2}{x + 1}', correct: true },
+          { latex: 'u = x^2 + 2x + 3', correct: false },
+          { latex: '\\frac{A}{x + 1} + \\frac{B}{(x + 1)^2}', correct: false },
+          { latex: 'u = x^2 + 2x + 3, \\quad dv = (x+1)^{-1}\\,dx', correct: false },
+        ],
+        whySetup: 'Dividing immediately turns the integrand into x + 1 + \\frac{2}{x+1}, which integrates term by term.'
+      },
+      {
+        id: 14,
+        latex: '\\int \\frac{1}{\\sqrt{9 - x^2}} \\, dx',
+        technique: 'trigsub',
+        difficulty: 'Classic Pair',
+        isTrap: true,
+        whyTech: 'Unlike Problem 1, there is <strong>no x in the numerator</strong>! So u-sub fails here. Use either Trig Sub (x = 3\\sin\\theta) or the direct \\arcsin(x/3) formula.',
+        setupOptions: [
+          { latex: 'x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta', correct: true },
+          { latex: 'u = 9 - x^2, \\quad du = -2x\\,dx', correct: false },
+          { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: 'x = 3\\sec\\theta, \\quad dx = 3\\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
+        ],
+        whySetup: 'With x = 3\\sin\\theta, the radical becomes 3\\cos\\theta and cancels with dx, leaving \\int 1\\,d\\theta = \\theta = \\arcsin(x/3) + C.'
+      }
+    ];
+
+    // ------------------------------------------------------------------
+    // App State
+    // ------------------------------------------------------------------
+    let deck = [];
+    let currentIndex = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let step1CorrectCount = 0;
+    let step1Attempts = 0;
+    let missedIds = new Set();
+    let categoryStats = {}; // { techId: { correct: 0, total: 0 } }
+    let step1Solved = false;
+    let step2Solved = false;
+    let currentQuestionFailed = false;
+
+    // ------------------------------------------------------------------
+    // Helper: Safe KaTeX rendering
+    // ------------------------------------------------------------------
+    function renderMathInText(text) {
+      // Replace inline latex segments surrounded by delimiters if needed,
+      // or render direct latex strings. Here we handle plain HTML + inline tex spans.
+      return text.replace(/(\\[a-zA-Z]+(?:\{[^{}]*\})*|\b[a-zA-Z]\^[0-9]+|\b[a-zA-Z]\^\{[^}]+\})/g, (match) => {
+        try {
+          return katex.renderToString(match, { throwOnError: false, displayMode: false });
+        } catch {
+          return match;
+        }
+      });
+    }
+
+    function renderTex(el, tex, displayMode = false) {
+      if (window.katex) {
+        katex.render(tex, el, { throwOnError: false, displayMode });
+      } else {
+        el.textContent = tex;
+      }
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ------------------------------------------------------------------
+    // Init & Reset
+    // ------------------------------------------------------------------
+    function startQuiz(questions, preserveOrder = false) {
+      deck = preserveOrder ? [...questions] : shuffle(questions);
+      currentIndex = 0;
+      streak = 0;
+      bestStreak = 0;
+      step1CorrectCount = 0;
+      step1Attempts = 0;
+      missedIds = new Set();
+      categoryStats = {};
+      TECHNIQUES.forEach(t => { categoryStats[t.id] = { correct: 0, total: 0 }; });
+
+      document.getElementById('summaryView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('statsBar').classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statQuestion').textContent = `${Math.min(currentIndex + 1, deck.length)} / ${deck.length}`;
+      const acc = step1Attempts > 0 ? Math.round((step1CorrectCount / step1Attempts) * 100) : null;
+      document.getElementById('statAccuracy').textContent = acc === null ? '—%' : `${acc}%`;
+      document.getElementById('statStreak').textContent = `${streak}`;
+      const pct = Math.round(((currentIndex) / deck.length) * 100);
+      document.getElementById('statProgressPct').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    // ------------------------------------------------------------------
+    // Load Current Question
+    // ------------------------------------------------------------------
+    function loadQuestion() {
+      const q = deck[currentIndex];
+      step1Solved = false;
+      step2Solved = false;
+      currentQuestionFailed = false;
+
+      updateStatsUI();
+
+      // Render Hero Integral
+      const hero = document.getElementById('integralDisplay');
+      renderTex(hero, q.latex, true);
+
+      // Meta badges
+      const trapBadge = document.getElementById('trapBadge');
+      if (q.isTrap) {
+        trapBadge.classList.remove('hidden');
+      } else {
+        trapBadge.classList.add('hidden');
+      }
+      document.getElementById('difficultyLabel').textContent = `Difficulty: ${q.difficulty}`;
+
+      // Reset Step 1 UI
+      document.getElementById('step1Status').textContent = 'Select one';
+      document.getElementById('step1Status').className = 'text-xs font-medium text-slate-400';
+      document.getElementById('step1Feedback').classList.add('hidden');
+      document.getElementById('step1Feedback').innerHTML = '';
+
+      const techGrid = document.getElementById('techniqueOptions');
+      techGrid.innerHTML = '';
+
+      TECHNIQUES.forEach(tech => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.techId = tech.id;
+        btn.className = 'option-card text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-500/60 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30 transition-all';
+        btn.innerHTML = `
+          <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">${tech.label}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${tech.short}</div>
+        `;
+        btn.addEventListener('click', () => handleStep1Select(tech.id, btn));
+        techGrid.appendChild(btn);
+      });
+
+      // Reset Step 2 UI
+      document.getElementById('step2Card').classList.add('hidden');
+      document.getElementById('step2Feedback').classList.add('hidden');
+      document.getElementById('step2Feedback').innerHTML = '';
+      document.getElementById('step2Status').textContent = 'Choose the cleanest setup';
+      document.getElementById('step2Status').className = 'text-xs font-medium text-slate-400';
+
+      // Build shuffled setup options
+      const setupGrid = document.getElementById('setupOptions');
+      setupGrid.innerHTML = '';
+      shuffle(q.setupOptions).forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.correct = opt.correct ? 'true' : 'false';
+        btn.className = 'option-card text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/40 hover:border-cyan-500/60 hover:bg-cyan-50/30 dark:hover:bg-cyan-950/20 overflow-x-auto flex items-center min-h-[64px]';
+        const mathSpan = document.createElement('div');
+        mathSpan.className = 'text-sm sm:text-base';
+        renderTex(mathSpan, opt.latex, false);
+        btn.appendChild(mathSpan);
+        btn.addEventListener('click', () => handleStep2Select(opt.correct, btn));
+        setupGrid.appendChild(btn);
+      });
+
+      // Footer controls
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      nextBtn.disabled = true;
+      nextBtn.querySelector('span').textContent = currentIndex === deck.length - 1 ? 'View Diagnostic Summary' : 'Next Integral';
+      document.getElementById('hintSetupBtn').classList.remove('hidden');
+    }
+
+    // ------------------------------------------------------------------
+    // Handle Step 1 Answer
+    // ------------------------------------------------------------------
+    function handleStep1Select(selectedId, btnEl) {
+      if (step1Solved) return;
+      const q = deck[currentIndex];
+      const isCorrect = selectedId === q.technique;
+
+      step1Attempts++;
+      categoryStats[q.technique].total++;
+
+      const feedback = document.getElementById('step1Feedback');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        step1Solved = true;
+        if (!currentQuestionFailed) {
+          step1CorrectCount++;
+          categoryStats[q.technique].correct++;
+          streak++;
+          if (streak > bestStreak) bestStreak = streak;
+        }
+        btnEl.className = 'option-card text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 shadow-sm';
+        document.getElementById('step1Status').textContent = '✓ Technique Identified';
+        document.getElementById('step1Status').className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+
+        // Disable remaining step 1 buttons
+        document.querySelectorAll('#techniqueOptions button').forEach(b => {
+          b.disabled = true;
+          if (b !== btnEl) b.classList.add('opacity-50');
+        });
+
+        feedback.className = 'mt-5 rounded-2xl p-4 border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-100 text-sm leading-relaxed fade-in';
+        feedback.innerHTML = `<strong class="font-semibold">Spot on!</strong> ${renderMathInText(q.whyTech)}`;
+
+        unlockStep2();
+      } else {
+        currentQuestionFailed = true;
+        missedIds.add(q.id);
+        streak = 0;
+        btnEl.className = 'option-card text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 opacity-90';
+        btnEl.disabled = true;
+        document.getElementById('step1Status').textContent = 'Try again';
+        document.getElementById('step1Status').className = 'text-xs font-semibold text-rose-500';
+
+        feedback.className = 'mt-5 rounded-2xl p-4 border border-rose-500/30 bg-rose-500/10 text-rose-900 dark:text-rose-100 text-sm leading-relaxed fade-in';
+        feedback.innerHTML = `<strong class="font-semibold">Not quite.</strong> Check the Decision Tree order top-to-bottom (Algebra → u-Sub → IBP → Partial Fractions → Trig Integrals → Trig Sub) and try another pick.`;
+      }
+
+      updateStatsUI();
+    }
+
+    function unlockStep2() {
+      const card = document.getElementById('step2Card');
+      card.classList.remove('hidden');
+      document.getElementById('hintSetupBtn').classList.add('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ------------------------------------------------------------------
+    // Handle Step 2 Answer
+    // ------------------------------------------------------------------
+    function handleStep2Select(isCorrect, btnEl) {
+      if (step2Solved) return;
+      const q = deck[currentIndex];
+      const feedback = document.getElementById('step2Feedback');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        step2Solved = true;
+        btnEl.className = 'option-card text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 overflow-x-auto flex items-center min-h-[64px] shadow-sm';
+        document.getElementById('step2Status').textContent = '✓ Setup Verified';
+        document.getElementById('step2Status').className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+
+        document.querySelectorAll('#setupOptions button').forEach(b => {
+          b.disabled = true;
+          if (b !== btnEl) b.classList.add('opacity-50');
+        });
+
+        feedback.className = 'mt-5 rounded-2xl p-4 border border-cyan-500/30 bg-cyan-500/10 text-cyan-900 dark:text-cyan-100 text-sm leading-relaxed fade-in';
+        feedback.innerHTML = `<strong class="font-semibold">Clean setup!</strong> ${renderMathInText(q.whySetup)}`;
+
+        document.getElementById('nextQuestionBtn').disabled = false;
+      } else {
+        missedIds.add(q.id);
+        btnEl.className = 'option-card text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 overflow-x-auto flex items-center min-h-[64px] opacity-85';
+        btnEl.disabled = true;
+        document.getElementById('step2Status').textContent = 'Check your substitution';
+        document.getElementById('step2Status').className = 'text-xs font-semibold text-rose-500';
+
+        feedback.className = 'mt-5 rounded-2xl p-4 border border-rose-500/30 bg-rose-500/10 text-rose-900 dark:text-rose-100 text-sm leading-relaxed fade-in';
+        feedback.innerHTML = `<strong class="font-semibold">Almost!</strong> Double-check the sign, matching derivative, or identity rule and try again.`;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Summary Screen
+    // ------------------------------------------------------------------
+    function showSummary() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('statsBar').classList.add('hidden');
+      document.getElementById('summaryView').classList.remove('hidden');
+
+      const acc = deck.length > 0 ? Math.round((step1CorrectCount / deck.length) * 100) : 0;
+      document.getElementById('summaryAccuracy').textContent = `${acc}%`;
+      document.getElementById('summaryBestStreak').textContent = `${bestStreak}`;
+      document.getElementById('summaryMissedCount').textContent = `${missedIds.size}`;
+
+      const retryBtn = document.getElementById('retryMissedBtn');
+      retryBtn.disabled = missedIds.size === 0;
+
+      const breakdown = document.getElementById('categoryBreakdown');
+      breakdown.innerHTML = '';
+
+      TECHNIQUES.forEach(t => {
+        const stat = categoryStats[t.id];
+        if (!stat || stat.total === 0) return;
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const barColor = pct === 100 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-sm font-semibold mb-2">
+            <span>${t.label}</span>
+            <span class="font-mono text-xs">${stat.correct}/${stat.total} (${pct}%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        `;
+        breakdown.appendChild(card);
+      });
+    }
+
+    // ------------------------------------------------------------------
+    // Event Listeners
+    // ------------------------------------------------------------------
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      if (currentIndex < deck.length - 1) {
+        currentIndex++;
+        loadQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById('hintSetupBtn').addEventListener('click', () => {
+      unlockStep2();
+    });
+
+    document.getElementById('shuffleResetBtn').addEventListener('click', () => {
+      startQuiz(QUESTION_BANK, false);
+    });
+
+    document.getElementById('restartFullBtn').addEventListener('click', () => {
+      startQuiz(QUESTION_BANK, false);
+    });
+
+    document.getElementById('retryMissedBtn').addEventListener('click', () => {
+      const missedList = QUESTION_BANK.filter(q => missedIds.has(q.id));
+      if (missedList.length > 0) {
+        startQuiz(missedList, false);
+      }
+    });
+
+    // Cheat Sheet Drawer
+    const overlay = document.getElementById('cheatSheetOverlay');
+    document.getElementById('toggleCheatSheetBtn').addEventListener('click', () => overlay.classList.remove('hidden'));
+    document.getElementById('closeCheatSheetBtn').addEventListener('click', () => overlay.classList.add('hidden'));
+    document.getElementById('cheatSheetBackdrop').addEventListener('click', () => overlay.classList.add('hidden'));
+
+    // Dark / Light Mode Toggle
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Boot once DOM & KaTeX are ready
+    window.addEventListener('DOMContentLoaded', () => {
+      // Wait briefly if KaTeX defer script is still initializing
+      const boot = () => {
+        if (window.katex) {
+          startQuiz(QUESTION_BANK, true); // Start with the 5 discussed classics in order first
+        } else {
+          setTimeout(boot, 50);
+        }
+      };
+      boot();
+    });
+  </script>
+</body>
+</html>
