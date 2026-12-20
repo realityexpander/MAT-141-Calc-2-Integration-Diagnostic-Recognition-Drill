@@ -9,7 +9,8 @@ Instead of grinding through long algebraic computations, this diagnostic drill t
 
 Link to live app: https://realityexpander.github.io/MAT-141-Calc-2-Integration-Diagnostic-Recognition-Drill/
 
-Link to conversation: https://share.gemini.google/DzwpoeuCko6O
+Link to conversation: https://share.gemini.google/UKohas0H6Vv0
+Developer Link to Conversation: https://gemini.google.com/app/2c8766bad5cf06a2?skid=273e283c-62d4-415f-9b3a-87a2f1707d41
 
 ---
 
