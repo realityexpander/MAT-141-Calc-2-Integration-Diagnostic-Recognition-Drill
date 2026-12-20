@@ -7,7 +7,7 @@ Instead of grinding through long algebraic computations, this diagnostic drill t
 <img width="750" alt="image" src="https://github.com/user-attachments/assets/0ac033a5-dd96-489b-86ba-cedc9994adda" />
 
 
-Link to live app: https://realityexpander.github.io/MAT-142-Calc-2-Integration-Diagnostic-Recognition-Drill/
+Link to live app: https://realityexpander.github.io/MAT-141-Calc-2-Integration-Diagnostic-Recognition-Drill/
 
 Link to conversation: https://share.gemini.google/DzwpoeuCko6O
 
