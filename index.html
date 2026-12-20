@@ -282,17 +282,17 @@
 
   <!-- Subtle Footer -->
   <footer class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    &copy;2026 Chris Athanas. Link to github <a href="https://github.com/realityexpander/MAT-141-Calc-2-Integration-Diagnostic-Recognition-Drill" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-400/60 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">source</a>
+    &copy;2026 Chris Athanas. Link to github <a href="https://github.com/realityexpander/MAT-141-Calc-2-Integration-Diagnostic-Recognition-Drill" target="_blank" rel="noopener noreferrer" class="underline decoration-slate-400/60 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">source</a> &middot; <span class="font-mono text-[11px] opacity-80">12.20.2026-17.01_v4</span>
   </footer>
 
   <!-- Collapsible Decision Tree Cheat Sheet Modal / Drawer -->
   <div id="cheatSheetOverlay" class="fixed inset-0 z-50 hidden">
     <div id="cheatSheetBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
-    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
       <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h2 class="text-base font-bold">Integration Decision Tree</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Run this 6-step checklist top to bottom.</p>
+          <h2 class="text-base font-bold">Cheat Sheet &amp; Mnemonics</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Decision tree, trig antiderivatives &amp; identities.</p>
         </div>
         <button id="closeCheatSheetBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -300,7 +300,22 @@
           </svg>
         </button>
       </div>
-      <div class="flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+
+      <!-- Tab Navigation -->
+      <div class="px-6 pt-3 pb-2 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 bg-slate-50/70 dark:bg-slate-900/60">
+        <button type="button" data-tab="tree" class="drawer-tab flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition-colors bg-indigo-600 text-white shadow-sm">
+          Decision Tree
+        </button>
+        <button type="button" data-tab="antideriv" class="drawer-tab flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+          Trig Antideriv
+        </button>
+        <button type="button" data-tab="identities" class="drawer-tab flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+          Trig Identities
+        </button>
+      </div>
+
+      <!-- Tab 1: 6-Step Decision Tree -->
+      <div id="tabPanel-tree" class="drawer-panel flex-1 overflow-y-auto p-6 space-y-4 text-sm">
         <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
           <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">1. Algebra / Simplification</div>
           <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Split fractions, expand products, apply basic trig identities, or run <strong>polynomial long division</strong> whenever deg(top) ≥ deg(bottom).</p>
@@ -329,6 +344,154 @@
             <li>• √(a² + x²) → x = a tan(θ)</li>
             <li>• √(x² − a²) → x = a sec(θ)</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Tab 2: Trig Antiderivatives Mnemonic Guide -->
+      <div id="tabPanel-antideriv" class="drawer-panel hidden flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="bg-[#0c274e] text-white px-4 py-2.5 flex items-center justify-between border-l-4 border-amber-400">
+            <span class="font-bold tracking-tight text-sm">Trig Antiderivatives</span>
+            <span class="text-amber-300 text-xs font-semibold">$(x \to \int x)$</span>
+          </div>
+
+          <!-- Top Basic Pair -->
+          <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-800/60 text-center py-3 text-xs sm:text-sm font-medium">
+            <div>$\sin x \mapsto -\cos x + C$</div>
+            <div>$\cos x \mapsto \sin x + C$</div>
+          </div>
+
+          <!-- Cover Rule Mnemonic Box -->
+          <div class="bg-sky-50 dark:bg-sky-950/40 border-y border-sky-200 dark:border-sky-800/60 p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-6 space-y-2">
+              <div class="flex items-center gap-1.5 font-mono text-xs font-bold">
+                <span class="w-6 h-6 rounded bg-blue-700 text-white flex items-center justify-center text-sm shadow-sm">+</span>
+                <span class="px-2 py-0.5 rounded bg-amber-300 text-slate-900">sec sec</span>
+                <span class="px-1.5 py-0.5 rounded text-slate-800 dark:text-slate-100">tan</span>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono text-xs font-bold">
+                <span class="w-6 h-6 rounded bg-blue-700 text-white flex items-center justify-center text-sm shadow-sm">&minus;</span>
+                <span class="px-2 py-0.5 rounded bg-amber-300 text-slate-900">csc</span>
+                <span class="px-1.5 py-0.5 rounded text-slate-800 dark:text-slate-100">csc cot</span>
+              </div>
+            </div>
+            <div class="sm:col-span-6 sm:border-l border-sky-200 dark:border-sky-800/60 sm:pl-3 text-[11px] leading-relaxed text-slate-700 dark:text-slate-200 space-y-1">
+              <div><strong class="text-blue-700 dark:text-sky-400">Cover 2 &rarr;</strong> Keep the third.</div>
+              <div><strong class="text-blue-700 dark:text-sky-400">Cover 1 &rarr;</strong> $\ln|\text{sum of rest}|$</div>
+              <div class="italic text-slate-500 dark:text-slate-400">Use row sign. For $\ln$, count doubles once.</div>
+            </div>
+          </div>
+
+          <!-- 2-Column Reference Table -->
+          <div class="divide-y divide-slate-200 dark:divide-slate-700/80 text-xs">
+            <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700/80 bg-white dark:bg-slate-800/40">
+              <div class="p-2.5 text-center">$\sec^2 x \mapsto \tan x + C$</div>
+              <div class="p-2.5 text-center">$\csc^2 x \mapsto -\cot x + C$</div>
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700/80 bg-sky-50/50 dark:bg-slate-800/70">
+              <div class="p-2.5 text-center">$\sec x \tan x \mapsto \sec x + C$</div>
+              <div class="p-2.5 text-center">$\csc x \cot x \mapsto -\csc x + C$</div>
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700/80 bg-white dark:bg-slate-800/40">
+              <div class="p-2.5 text-center">$\tan x \mapsto \ln|\sec x| + C$</div>
+              <div class="p-2.5 text-center">$\cot x \mapsto -\ln|\csc x| + C$</div>
+            </div>
+            <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-700/80 bg-sky-50/50 dark:bg-slate-800/70">
+              <div class="p-2.5 text-center">$\sec x \mapsto \ln|\sec x + \tan x| + C$</div>
+              <div class="p-2.5 text-center">$\csc x \mapsto -\ln|\csc x + \cot x| + C$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Trig Identities Mnemonic Guide -->
+      <div id="tabPanel-identities" class="drawer-panel hidden flex-1 overflow-y-auto p-6 space-y-4 text-sm">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="bg-[#0c274e] text-white px-4 py-2.5 flex items-center justify-between border-l-4 border-amber-400">
+            <span class="font-bold tracking-tight text-sm">Trig Identities</span>
+            <span class="text-amber-300 text-[11px] font-mono font-bold tracking-wider">TWO SINES SUBTRACT</span>
+          </div>
+
+          <!-- Super Hexagon + Pythagorean Identities -->
+          <div class="bg-white dark:bg-slate-800/50 p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-5 flex justify-center">
+              <!-- Inline SVG Super Hexagon -->
+              <svg viewBox="0 0 210 185" class="w-44 h-auto select-none">
+                <!-- Shaded Triangles A, B, C -->
+                <polygon points="72,28 138,28 105,92" fill="rgba(59,130,246,0.22)" stroke="#2563eb" stroke-width="1.5"/>
+                <polygon points="32,92 105,92 72,156" fill="rgba(59,130,246,0.22)" stroke="#2563eb" stroke-width="1.5"/>
+                <polygon points="105,92 178,92 138,156" fill="rgba(59,130,246,0.22)" stroke="#2563eb" stroke-width="1.5"/>
+                <!-- Outer Hexagon Edges -->
+                <polygon points="72,28 138,28 178,92 138,156 72,156 32,92" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                <!-- Triangle Labels -->
+                <circle cx="105" cy="52" r="9.5" fill="#1d4ed8"/>
+                <text x="105" y="55.5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">A</text>
+                <circle cx="69" cy="113" r="9.5" fill="#1d4ed8"/>
+                <text x="69" y="116.5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">B</text>
+                <circle cx="141" cy="113" r="9.5" fill="#1d4ed8"/>
+                <text x="141" y="116.5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">C</text>
+                <!-- Center 1 -->
+                <rect x="92" y="79" width="26" height="26" rx="4" fill="#0c274e"/>
+                <text x="105" y="96.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter, sans-serif">1</text>
+                <!-- Vertices -->
+                <rect x="50" y="14" width="44" height="24" rx="4" fill="#fde047"/>
+                <text x="72" y="30" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">sin</text>
+                <rect x="116" y="14" width="44" height="24" rx="4" fill="#0c274e"/>
+                <text x="138" y="30" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">cos</text>
+                <rect x="6" y="80" width="44" height="24" rx="4" fill="#fde047"/>
+                <text x="28" y="96" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">tan</text>
+                <rect x="160" y="80" width="44" height="24" rx="4" fill="#0c274e"/>
+                <text x="182" y="96" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">cot</text>
+                <rect x="50" y="144" width="44" height="24" rx="4" fill="#fde047"/>
+                <text x="72" y="160" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">sec</text>
+                <rect x="116" y="144" width="44" height="24" rx="4" fill="#0c274e"/>
+                <text x="138" y="160" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">csc</text>
+              </svg>
+            </div>
+            <div class="sm:col-span-7 space-y-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">A</span>
+                <span>$\sin^2 x + \cos^2 x = 1$</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">B</span>
+                <span>$\tan^2 x + 1 = \sec^2 x$</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">C</span>
+                <span>$1 + \cot^2 x = \csc^2 x$</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
+                Square the top two and add to get the bottom squared. Opposites across 1 are reciprocals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Half-Angle / Power-Reducing Row -->
+          <div class="border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-700 bg-slate-50/60 dark:bg-slate-900/50 text-xs text-center">
+            <div class="p-3">$\sin^2 x = \frac{1}{2}(1$ <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-bold">&minus;</span> $\cos 2x)$</div>
+            <div class="p-3">$\cos^2 x = \frac{1}{2}(1$ <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-bold">+</span> $\cos 2x)$</div>
+          </div>
+
+          <!-- Product-to-Sum Mnemonic Bar -->
+          <div class="bg-sky-50 dark:bg-sky-950/40 border-y border-sky-200 dark:border-sky-800/60 px-3 py-2 text-[11px] flex flex-wrap items-center justify-between gap-2 text-slate-700 dark:text-slate-200">
+            <span><strong>Same &rarr;</strong> cos</span>
+            <span><strong>Mixed &rarr;</strong> sin</span>
+            <span class="italic text-slate-500 dark:text-slate-400">Write sine first in mixed pairs.</span>
+          </div>
+
+          <!-- Product-to-Sum Table -->
+          <div class="divide-y divide-slate-200 dark:divide-slate-700/80 text-xs text-center">
+            <div class="p-2.5 bg-white dark:bg-slate-800/40">
+              $\sin A \sin B = \frac{1}{2}[\cos(A-B)$ <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-bold">&minus;</span> $\cos(A+B)]$
+            </div>
+            <div class="p-2.5 bg-sky-50/50 dark:bg-slate-800/70">
+              $\cos A \cos B = \frac{1}{2}[\cos(A-B)$ <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-bold">+</span> $\cos(A+B)]$
+            </div>
+            <div class="p-2.5 bg-white dark:bg-slate-800/40">
+              $\sin A \cos B = \frac{1}{2}[\sin(A-B)$ <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-900 font-bold">+</span> $\sin(A+B)]$
+            </div>
+          </div>
         </div>
       </div>
     </aside>
@@ -560,6 +723,307 @@
           { latex: 'x = 3\\sec\\theta, \\quad dx = 3\\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
         ],
         whySetup: 'With $x = 3\\sin\\theta$, the radical becomes $3\\cos\\theta$ and cancels with $dx$, leaving $\\int 1\\,d\\theta = \\theta = \\arcsin(x/3) + C$.'
+      },
+      // --- 20 NEW EASY & MEDIUM QUESTIONS ---
+      {
+        id: 15,
+        latex: '\\int \\frac{2x + 1}{x^2 + x + 5} \\, dx',
+        technique: 'usub',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'The numerator $2x + 1$ is the <strong>exact derivative</strong> of the denominator $x^2 + x + 5$. Direct $u$-substitution solves this immediately.',
+        setupOptions: [
+          { latex: 'u = x^2 + x + 5, \\quad du = (2x + 1)\\,dx', correct: true },
+          { latex: '\\frac{A}{x + 1} + \\frac{B}{x + 5}', correct: false },
+          { latex: 'u = 2x + 1, \\quad dv = (x^2 + x + 5)^{-1}\\,dx', correct: false },
+          { latex: '\\text{Complete the square first}', correct: false },
+        ],
+        whySetup: 'Substituting $u = x^2 + x + 5$ yields $\\int \\frac{du}{u} = \\ln|x^2 + x + 5| + C$.'
+      },
+      {
+        id: 16,
+        latex: '\\int x e^{x^2} \\, dx',
+        technique: 'usub',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Even though this is a product of $x$ and $e^{x^2}$, the derivative of the exponent $x^2$ is $2x$, matching the $x$ outside. Check $u$-sub before IBP!',
+        setupOptions: [
+          { latex: 'u = x^2, \\quad du = 2x\\,dx', correct: true },
+          { latex: 'u = x, \\quad dv = e^{x^2}\\,dx', correct: false },
+          { latex: 'u = e^{x^2}, \\quad dv = x\\,dx', correct: false },
+          { latex: 'u = e^x, \\quad du = e^x\\,dx', correct: false },
+        ],
+        whySetup: 'Letting $u = x^2$ turns it into $\\frac{1}{2}\\int e^u\\,du = \\frac{1}{2}e^{x^2} + C$.'
+      },
+      {
+        id: 17,
+        latex: '\\int \\frac{x + 3}{x^2} \\, dx',
+        technique: 'algebra',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Single monomial denominator ($x^2$). Split the fraction into two separate power-rule terms first—no fancy technique needed!',
+        setupOptions: [
+          { latex: '\\frac{x}{x^2} + \\frac{3}{x^2} = x^{-1} + 3x^{-2}', correct: true },
+          { latex: '\\frac{A}{x} + \\frac{B}{x^2}', correct: false },
+          { latex: 'u = x^2, \\quad du = 2x\\,dx', correct: false },
+          { latex: 'u = x + 3, \\quad dv = x^{-2}\\,dx', correct: false },
+        ],
+        whySetup: 'Splitting gives $\\int (x^{-1} + 3x^{-2})\\,dx = \\ln|x| - \\frac{3}{x} + C$.'
+      },
+      {
+        id: 18,
+        latex: '\\int \\sec^2(3x) \\, dx',
+        technique: 'usub',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: '$\\sec^2(u)$ is a basic trig antiderivative ($\\tan u$). Just handle the linear inside function $3x$ with a quick $u$-sub.',
+        setupOptions: [
+          { latex: 'u = 3x, \\quad du = 3\\,dx', correct: true },
+          { latex: '\\sec^2(3x) = 1 + \\tan^2(3x)', correct: false },
+          { latex: 'u = \\sec(3x), \\quad dv = \\sec(3x)\\,dx', correct: false },
+          { latex: 'u = \\tan(3x), \\quad du = 3\\sec^2(3x)\\,dx', correct: false },
+        ],
+        whySetup: 'Using $u = 3x$ gives $\\frac{1}{3}\\int \\sec^2(u)\\,du = \\frac{1}{3}\\tan(3x) + C$.'
+      },
+      {
+        id: 19,
+        latex: '\\int \\frac{\\ln x}{x} \\, dx',
+        technique: 'usub',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Both $\\ln x$ and its derivative $\\frac{1}{x}$ sit right next to each other. That is the textbook $u$-substitution trigger.',
+        setupOptions: [
+          { latex: 'u = \\ln x, \\quad du = \\frac{1}{x}\\,dx', correct: true },
+          { latex: 'u = \\ln x, \\quad dv = \\frac{1}{x}\\,dx', correct: false },
+          { latex: 'u = x, \\quad du = dx', correct: false },
+          { latex: 'u = \\frac{1}{x}, \\quad dv = \\ln x\\,dx', correct: false },
+        ],
+        whySetup: 'Setting $u = \\ln x$ turns the integral into $\\int u\\,du = \\frac{1}{2}(\\ln x)^2 + C$.'
+      },
+      {
+        id: 20,
+        latex: '\\int x e^x \\, dx',
+        technique: 'ibp',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Product of an algebraic term ($x$) and an exponential ($e^x$). By <strong>LIATE</strong>, pick Algebraic for $u$ so differentiating kills it.',
+        setupOptions: [
+          { latex: 'u = x, \\quad dv = e^x\\,dx', correct: true },
+          { latex: 'u = e^x, \\quad dv = x\\,dx', correct: false },
+          { latex: 'u = x, \\quad du = dx \\text{ (u-sub)}', correct: false },
+          { latex: 'u = e^x, \\quad du = e^x\\,dx', correct: false },
+        ],
+        whySetup: 'With $u = x$ and $dv = e^x\\,dx$, you get $xe^x - \\int e^x\\,dx = xe^x - e^x + C$.'
+      },
+      {
+        id: 21,
+        latex: '\\int x \\sin(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Product of Algebraic ($x$) and Trig ($\\sin x$). By <strong>LIATE</strong>, Algebraic beats Trig, so set $u = x$.',
+        setupOptions: [
+          { latex: 'u = x, \\quad dv = \\sin(x)\\,dx', correct: true },
+          { latex: 'u = \\sin(x), \\quad dv = x\\,dx', correct: false },
+          { latex: 'u = \\sin(x), \\quad du = \\cos(x)\\,dx', correct: false },
+          { latex: '\\sin(x) = \\sqrt{1 - \\cos^2(x)}', correct: false },
+        ],
+        whySetup: 'Differentiating $u = x$ leaves $-x\\cos x + \\int \\cos x\\,dx = -x\\cos x + \\sin x + C$.'
+      },
+      {
+        id: 22,
+        latex: '\\int \\ln(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'There is no elementary antiderivative rule for $\\ln(x)$. Write it as $1 \\cdot \\ln(x)$ and apply Integration by Parts (L before A).',
+        setupOptions: [
+          { latex: 'u = \\ln(x), \\quad dv = 1\\,dx', correct: true },
+          { latex: 'u = 1, \\quad dv = \\ln(x)\\,dx', correct: false },
+          { latex: 'u = \\ln(x), \\quad du = \\frac{1}{x}\\,dx \\text{ (u-sub)}', correct: false },
+          { latex: 'x = e^t, \\quad dx = e^t\\,dt', correct: false },
+        ],
+        whySetup: 'With $du = \\frac{1}{x}\\,dx$ and $v = x$, the new integral simplifies to $\\int 1\\,dx$, yielding $x\\ln x - x + C$.'
+      },
+      {
+        id: 23,
+        latex: '\\int x \\cos(2x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: 'Product of Algebraic ($x$) and Trig ($\\cos 2x$). Use Integration by Parts with $u = x$ and $dv = \\cos(2x)\\,dx$.',
+        setupOptions: [
+          { latex: 'u = x, \\quad dv = \\cos(2x)\\,dx', correct: true },
+          { latex: 'u = \\cos(2x), \\quad dv = x\\,dx', correct: false },
+          { latex: 'u = 2x, \\quad du = 2\\,dx', correct: false },
+          { latex: '\\cos(2x) = 1 - 2\\sin^2(x)', correct: false },
+        ],
+        whySetup: 'Remember to divide by $2$ when integrating $\\cos(2x)$ to get $v = \\frac{1}{2}\\sin(2x)$.'
+      },
+      {
+        id: 24,
+        latex: '\\int \\arcsin(x) \\, dx',
+        technique: 'ibp',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: 'Inverse trig function standing alone: rewrite as $1 \\cdot \\arcsin(x)$ and apply Integration by Parts (I before A in LIATE).',
+        setupOptions: [
+          { latex: 'u = \\arcsin(x), \\quad dv = 1\\,dx', correct: true },
+          { latex: 'u = 1, \\quad dv = \\arcsin(x)\\,dx', correct: false },
+          { latex: 'x = \\sin\\theta, \\quad dx = \\cos\\theta\\,d\\theta', correct: false },
+          { latex: 'u = \\sqrt{1 - x^2}, \\quad du = \\frac{-x}{\\sqrt{1-x^2}}\\,dx', correct: false },
+        ],
+        whySetup: 'Differentiating gives $du = \\frac{1}{\\sqrt{1-x^2}}\\,dx$, so $\\int v\\,du = \\int \\frac{x}{\\sqrt{1-x^2}}\\,dx$ finishes cleanly by $u$-sub.'
+      },
+      {
+        id: 25,
+        latex: '\\int \\sin^2(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Even power of sine alone. You must drop the exponent using the half-angle (power-reducing) identity.',
+        setupOptions: [
+          { latex: '\\sin^2(x) = \\frac{1 - \\cos(2x)}{2}', correct: true },
+          { latex: '\\sin^2(x) = \\frac{1 + \\cos(2x)}{2}', correct: false },
+          { latex: '\\sin^2(x) = 1 - \\cos^2(x)', correct: false },
+          { latex: 'u = \\sin(x), \\quad du = \\cos(x)\\,dx', correct: false },
+        ],
+        whySetup: 'Integrating $\\frac{1}{2}(1 - \\cos 2x)$ gives $\\frac{1}{2}x - \\frac{1}{4}\\sin(2x) + C$.'
+      },
+      {
+        id: 26,
+        latex: '\\int \\cos^3(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: '<strong>Odd</strong> power of cosine! Peel off one $\\cos(x)$ to pair with $dx$ and convert $\\cos^2(x)$ using the Pythagorean identity.',
+        setupOptions: [
+          { latex: '(1 - \\sin^2 x)\\cos x\\,dx, \\quad u = \\sin x', correct: true },
+          { latex: '\\cos^2(x) = \\frac{1 + \\cos(2x)}{2}', correct: false },
+          { latex: 'u = \\cos x, \\quad du = -\\sin x\\,dx', correct: false },
+          { latex: 'u = \\cos^2 x, \\quad dv = \\cos x\\,dx', correct: false },
+        ],
+        whySetup: 'With $u = \\sin x$, $du = \\cos x\\,dx$, this becomes $\\int (1 - u^2)\\,du = \\sin x - \\frac{1}{3}\\sin^3 x + C$.'
+      },
+      {
+        id: 27,
+        latex: '\\int \\tan^2(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Use the Pythagorean identity on the Super Hexagon ($\\tan^2 x + 1 = \\sec^2 x$) to rewrite $\\tan^2 x$ in terms of $\\sec^2 x$.',
+        setupOptions: [
+          { latex: '\\tan^2(x) = \\sec^2(x) - 1', correct: true },
+          { latex: '\\tan^2(x) = \\sec^2(x) + 1', correct: false },
+          { latex: 'u = \\tan(x), \\quad du = \\sec^2(x)\\,dx', correct: false },
+          { latex: 'u = \\tan(x), \\quad dv = \\tan(x)\\,dx', correct: false },
+        ],
+        whySetup: 'Replacing $\\tan^2 x$ with $\\sec^2 x - 1$ immediately integrates to $\\tan x - x + C$.'
+      },
+      {
+        id: 28,
+        latex: '\\int \\sec^4(x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: '<strong>Even</strong> power of secant! Peel off $\\sec^2(x)\\,dx$ as $du$ and convert the remaining $\\sec^2(x)$ to $1 + \\tan^2(x)$.',
+        setupOptions: [
+          { latex: '(1 + \\tan^2 x)\\sec^2 x\\,dx, \\quad u = \\tan x', correct: true },
+          { latex: 'u = \\sec x, \\quad du = \\sec x\\tan x\\,dx', correct: false },
+          { latex: 'u = \\sec^2 x, \\quad dv = \\sec^2 x\\,dx', correct: false },
+          { latex: '\\sec^4(x) = (\\frac{1}{\\cos^2 x})^2 \\text{ (half-angle)}', correct: false },
+        ],
+        whySetup: 'Letting $u = \\tan x$, $du = \\sec^2 x\\,dx$ turns it into $\\int (1 + u^2)\\,du = \\tan x + \\frac{1}{3}\\tan^3 x + C$.'
+      },
+      {
+        id: 29,
+        latex: '\\int \\sin(3x)\\cos(2x) \\, dx',
+        technique: 'trigint',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: 'Mixed sine and cosine with <strong>different frequencies</strong> ($3x$ and $2x$). Use the product-to-sum identity: <em>Mixed &rarr; sin</em>.',
+        setupOptions: [
+          { latex: '\\frac{1}{2}[\\sin(x) + \\sin(5x)]', correct: true },
+          { latex: '\\frac{1}{2}[\\cos(x) - \\cos(5x)]', correct: false },
+          { latex: 'u = \\sin(3x), \\quad du = 3\\cos(3x)\\,dx', correct: false },
+          { latex: 'u = \\cos(2x), \\quad dv = \\sin(3x)\\,dx', correct: false },
+        ],
+        whySetup: 'Using $\\sin A \\cos B = \\frac{1}{2}[\\sin(A-B) + \\sin(A+B)]$ gives $\\frac{1}{2}[\\sin(x) + \\sin(5x)]$, which integrates directly.'
+      },
+      {
+        id: 30,
+        latex: '\\int \\frac{1}{x^2 - 1} \\, dx',
+        technique: 'partial',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Proper rational function whose denominator factors cleanly as a difference of squares $(x - 1)(x + 1)$.',
+        setupOptions: [
+          { latex: '\\frac{A}{x - 1} + \\frac{B}{x + 1}', correct: true },
+          { latex: 'u = x^2 - 1, \\quad du = 2x\\,dx', correct: false },
+          { latex: '\\arctan(x)', correct: false },
+          { latex: 'x = \\sin\\theta, \\quad dx = \\cos\\theta\\,d\\theta', correct: false },
+        ],
+        whySetup: 'Solving gives $A = \\frac{1}{2}, B = -\\frac{1}{2}$, yielding $\\frac{1}{2}\\ln\\left|\\frac{x-1}{x+1}\\right| + C$.'
+      },
+      {
+        id: 31,
+        latex: '\\int \\frac{5}{x^2 + x - 2} \\, dx',
+        technique: 'partial',
+        difficulty: 'Easy',
+        isTrap: false,
+        whyTech: 'Degree 0 over a factorable quadratic ($x^2 + x - 2 = (x+2)(x-1)$). Partial fractions splits it into two logarithms.',
+        setupOptions: [
+          { latex: '\\frac{A}{x + 2} + \\frac{B}{x - 1}', correct: true },
+          { latex: 'u = x^2 + x - 2, \\quad du = (2x + 1)\\,dx', correct: false },
+          { latex: '\\frac{A}{x + 2} + \\frac{B}{(x + 2)^2}', correct: false },
+          { latex: '\\text{Long division first}', correct: false },
+        ],
+        whySetup: 'Factoring $x^2 + x - 2 = (x+2)(x-1)$ sets up two simple $\\ln$ terms.'
+      },
+      {
+        id: 32,
+        latex: '\\int \\frac{x}{x^2 + 9} \\, dx',
+        technique: 'usub',
+        difficulty: 'Easy',
+        isTrap: true,
+        whyTech: 'Classic trap! Looks like $\\arctan$ or Partial Fractions, <strong>but</strong> the $x$ in the numerator matches the derivative of $x^2 + 9$.',
+        setupOptions: [
+          { latex: 'u = x^2 + 9, \\quad du = 2x\\,dx', correct: true },
+          { latex: '\\frac{1}{3}\\arctan\\left(\\frac{x}{3}\\right)', correct: false },
+          { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: '\\frac{A}{x + 3} + \\frac{B}{x - 3}', correct: false },
+        ],
+        whySetup: 'Setting $u = x^2 + 9$ yields $\\frac{1}{2}\\ln(x^2 + 9) + C$ immediately.'
+      },
+      {
+        id: 33,
+        latex: '\\int \\sqrt{1 - x^2} \\, dx',
+        technique: 'trigsub',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: 'Matches the radical form $\\sqrt{a^2 - x^2}$ with $a = 1$, and there is no $x$ outside for $u$-substitution.',
+        setupOptions: [
+          { latex: 'x = \\sin\\theta, \\quad dx = \\cos\\theta\\,d\\theta', correct: true },
+          { latex: 'x = \\tan\\theta, \\quad dx = \\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: 'x = \\sec\\theta, \\quad dx = \\sec\\theta\\tan\\theta\\,d\\theta', correct: false },
+          { latex: 'u = 1 - x^2, \\quad du = -2x\\,dx', correct: false },
+        ],
+        whySetup: 'With $x = \\sin\\theta$, the integral simplifies to $\\int \\cos^2\\theta\\,d\\theta$, which solves via the half-angle identity.'
+      },
+      {
+        id: 34,
+        latex: '\\int \\frac{1}{\\sqrt{x^2 - 9}} \\, dx',
+        technique: 'trigsub',
+        difficulty: 'Medium',
+        isTrap: false,
+        whyTech: 'Matches $\\sqrt{x^2 - a^2}$ with $a = 3$ and no $x$ in the numerator for $u$-sub. Use secant substitution.',
+        setupOptions: [
+          { latex: 'x = 3\\sec\\theta, \\quad dx = 3\\sec\\theta\\tan\\theta\\,d\\theta', correct: true },
+          { latex: 'x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta', correct: false },
+          { latex: 'x = 3\\tan\\theta, \\quad dx = 3\\sec^2\\theta\\,d\\theta', correct: false },
+          { latex: 'u = x^2 - 9, \\quad du = 2x\\,dx', correct: false },
+        ],
+        whySetup: 'The radical becomes $3\\tan\\theta$, cancelling with $dx$ to leave $\\int \\sec\\theta\\,d\\theta = \\ln|\\sec\\theta + \\tan\\theta| + C$.'
       }
     ];
 
@@ -887,9 +1351,29 @@
 
     // Cheat Sheet Drawer
     const overlay = document.getElementById('cheatSheetOverlay');
-    document.getElementById('toggleCheatSheetBtn').addEventListener('click', () => overlay.classList.remove('hidden'));
+    document.getElementById('toggleCheatSheetBtn').addEventListener('click', () => {
+      overlay.classList.remove('hidden');
+      renderMathInText(overlay);
+    });
     document.getElementById('closeCheatSheetBtn').addEventListener('click', () => overlay.classList.add('hidden'));
     document.getElementById('cheatSheetBackdrop').addEventListener('click', () => overlay.classList.add('hidden'));
+
+    // Cheat Sheet Tabs
+    document.querySelectorAll('.drawer-tab').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll('.drawer-tab').forEach(b => {
+          const active = b === tabBtn;
+          b.className = active
+            ? 'drawer-tab flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition-colors bg-indigo-600 text-white shadow-sm'
+            : 'drawer-tab flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition-colors text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
+        });
+        document.querySelectorAll('.drawer-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `tabPanel-${target}`);
+        });
+        renderMathInText(document.getElementById(`tabPanel-${target}`));
+      });
+    });
 
     // Dark / Light Mode Toggle
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
@@ -900,7 +1384,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       // Wait briefly if KaTeX defer script is still initializing
       const boot = () => {
-        if (window.katex) {
+        if (window.katex && window.renderMathInElement) {
+          renderMathInText(overlay);
           startQuiz(QUESTION_BANK, true); // Start with the 5 discussed classics in order first
         } else {
           setTimeout(boot, 50);
